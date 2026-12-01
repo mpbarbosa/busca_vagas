@@ -19,3 +19,329 @@ structure:
     - tests
   docs_dirs:
     - docs
+
+# ============================================================================
+# AI PERSONAS
+# ============================================================================
+# Personas selected for this project (Node.js REST API — Express + cors +
+# dotenv, job search backend, jest + puppeteer + selenium E2E).
+#
+# ENABLED — matched to this project's stack and characteristics:
+#   api_designer            — Express REST API design and route validation; step_00
+#   security_expert         — security:audit script, env variable handling; step_04
+#   test_engineer           — jest + E2E (puppeteer/selenium) coverage; steps 06-08
+#   code_quality_analyst    — ESLint, JavaScript code quality; step_10
+#   documentation_expert    — API docs, README; steps 01, 02, 02_5
+#   technical_writer        — markdown quality; step_13
+#   git_specialist          — conventional commits, git finalization; step_12
+#   devops_engineer         — npm scripts, validate:env, security:audit; steps 03, 04
+#   dependency_analyst      — npm dependency audit; step_09
+#   architecture_reviewer   — REST API architecture and middleware design; step_05
+#
+# DISABLED — not applicable:
+#   typescript_reviewer        — JavaScript only, no TypeScript
+#   ux_analyst                 — backend API, no frontend
+#   accessibility_expert       — no HTML/CSS layer; API returns JSON
+#   aws_serverless_engineer    — Express server, not Lambda
+#   prompt_engineer            — not an AI/prompt project
+#   async_performance_engineer — no specific async-heavy patterns
+#   performance_engineer       — covered by step_23 (enabled)
+
+ai_personas:
+  enabled:
+    - api_designer
+    - security_expert
+    - test_engineer
+    - code_quality_analyst
+    - documentation_expert
+    - technical_writer
+    - git_specialist
+    - devops_engineer
+    - dependency_analyst
+    - architecture_reviewer
+  disabled:
+    - typescript_reviewer
+    - ux_analyst
+    - accessibility_expert
+    - aws_serverless_engineer
+    - prompt_engineer
+    - async_performance_engineer
+    - performance_engineer
+
+workflow:
+  settings:
+    auto_mode: false
+    parallel_execution: true
+    smart_execution: true
+    ml_optimize: false
+    multi_stage: false
+    auto_commit: false
+
+  # Legacy stage shortcuts (kept for backwards compatibility)
+  stages:
+    quick:
+      enabled: true
+      steps: [step_00, step_01, step_02]
+    medium:
+      enabled: true
+      steps: [step_00, step_01, step_02, step_03, step_04, step_05]
+    full:
+      enabled: true
+      steps: [step_00, step_0b, step_01, step_02, step_02_5, step_03, step_04, step_05, step_06, step_07, step_08, step_09, step_10, step_13, step_11, step_16, step_17, step_0f, step_12]
+
+  steps:
+
+    # PRE-PROCESSING
+    - id: step_00
+      name: "Pre-Analysis"
+      file: "step_00.js"
+      description: "Analyze Node.js REST API structure, detect changes to Express routes, middleware, and job search logic"
+      phase: 1
+      enabled: true
+      can_parallelize: false
+      dependencies: []
+      ai_persona: api_designer
+
+    # BOOTSTRAP DOCUMENTATION
+    - id: step_0b
+      name: "Bootstrap Documentation"
+      file: "step_0b.js"
+      description: "Generate initial API documentation for undocumented Express routes and middleware"
+      phase: 1
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_00]
+      ai_persona: technical_writer
+
+    # DOCUMENTATION & ANALYSIS
+    - id: step_01
+      name: "Documentation Updates"
+      file: "step_01.js"
+      description: "Review and update README, API docs, and route documentation for changed endpoints"
+      phase: 1
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_00]
+      ai_persona: documentation_expert
+
+    - id: step_02
+      name: "Consistency Analysis"
+      file: "step_02.js"
+      description: "Check cross-reference consistency between API docs, routes, and middleware"
+      phase: 1
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_01]
+      ai_persona: documentation_expert
+
+    - id: step_02_5
+      name: "Documentation Optimization"
+      file: "step_02_5.js"
+      description: "Optimize and consolidate API documentation structure"
+      phase: 1
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_02]
+      ai_persona: technical_writer
+
+    - id: step_03
+      name: "Script References"
+      file: "step_03.js"
+      description: "Validate npm scripts including validate:env and security:audit references"
+      phase: 1
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_02]
+      ai_persona: devops_engineer
+
+    # STRUCTURE & CONFIG VALIDATION
+    - id: step_04
+      name: "Config Validation"
+      file: "step_04.js"
+      description: "Validate .env configuration, security:audit settings, and package.json scripts"
+      phase: 1
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_00]
+      ai_persona: security_expert
+
+    - id: step_05
+      name: "Directory Structure"
+      file: "step_05.js"
+      description: "Validate src/, tests/ structure and Express middleware organization"
+      phase: 1
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_04]
+      ai_persona: architecture_reviewer
+
+    # TESTING PHASE
+    - id: step_06
+      name: "Test Review"
+      file: "step_06.js"
+      description: "Review jest unit and E2E test coverage for Express routes and job search logic"
+      phase: 2
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_05]
+      ai_persona: test_engineer
+
+    - id: step_07
+      name: "Test Generation"
+      file: "step_07.js"
+      description: "Generate missing unit tests for Express routes and middleware functions"
+      phase: 2
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_06]
+      ai_persona: test_engineer
+
+    - id: step_08
+      name: "Test Execution"
+      file: "step_08.js"
+      description: "Execute jest test suite and validate coverage thresholds"
+      phase: 2
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_07]
+      ai_persona: test_engineer
+
+    # QUALITY PHASE
+    - id: step_09
+      name: "Dependency Analysis"
+      file: "step_09.js"
+      description: "Audit npm dependencies for vulnerabilities including Express, cors, dotenv"
+      phase: 2
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_08]
+      ai_persona: dependency_analyst
+
+    - id: step_10
+      name: "Code Quality"
+      file: "step_10.js"
+      description: "Run ESLint and review JavaScript code quality patterns in route handlers"
+      phase: 2
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_09]
+      ai_persona: code_quality_analyst
+
+    # SPECIALIZED ANALYSIS
+    - id: step_13
+      name: "Markdown Lint"
+      file: "step_13.js"
+      description: "Lint and fix markdown documentation files"
+      phase: 2
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_10]
+      ai_persona: technical_writer
+
+    - id: step_14
+      name: "Prompt Engineering Review"
+      file: "step_14.js"
+      description: "AI prompt optimization review"
+      phase: 2
+      enabled: false
+      reason: "Node.js REST API — not an AI/prompt engineering project"
+      can_parallelize: true
+      dependencies: [step_10]
+      ai_persona: prompt_engineer
+
+    - id: step_19
+      name: "TypeScript Review"
+      file: "step_19.js"
+      description: "TypeScript-specific review"
+      phase: 2
+      enabled: false
+      reason: "JavaScript only project — no TypeScript"
+      can_parallelize: true
+      dependencies: [step_10]
+      ai_persona: typescript_reviewer
+
+    - id: step_20
+      name: "Async Performance Review"
+      file: "step_20.js"
+      description: "Async JavaScript performance review"
+      phase: 2
+      enabled: false
+      reason: "Standard Express API — no specific async-heavy patterns requiring dedicated review"
+      can_parallelize: true
+      dependencies: [step_10]
+      ai_persona: async_performance_engineer
+
+    - id: step_22
+      name: "Accessibility Review"
+      file: "step_22.js"
+      description: "HTML/CSS accessibility review for web-facing components"
+      phase: 2
+      enabled: false
+      reason: "Node.js REST API backend — no HTML/CSS layer; API returns JSON"
+      can_parallelize: true
+      dependencies: [step_13]
+      ai_persona: accessibility_expert
+
+    - id: step_23
+      name: "Performance Review"
+      file: "step_23.js"
+      description: "Performance review: Express route handler latency, middleware chain efficiency, database query patterns, E2E test performance; security:audit coverage"
+      phase: 2
+      enabled: true
+      can_parallelize: true
+      dependencies: [step_13]
+      ai_persona: api_designer
+
+    # CONTEXT ANALYSIS
+    - id: step_11
+      name: "Context Analysis"
+      file: "step_11.js"
+      description: "Analyze project context, API surface relationships, and job search domain logic"
+      phase: 2
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_10]
+      ai_persona: architecture_reviewer
+
+    # FINALIZATION
+    - id: step_16
+      name: "Version Update"
+      file: "step_16.js"
+      description: "Update version in package.json and CHANGELOG.md"
+      phase: 2
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_11]
+      ai_persona: devops_engineer
+
+    - id: step_17
+      name: "Workflow Summary"
+      file: "step_17.js"
+      description: "Generate workflow execution summary and metrics report"
+      phase: 2
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_16]
+      ai_persona: technical_writer
+
+    # GIT FINALIZATION
+    - id: step_0f
+      name: "Commit Artifacts"
+      file: "step_0f.js"
+      description: "Commit workflow artifacts, docs, and generated files"
+      phase: 3
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_17]
+      ai_persona: git_specialist
+
+    # Git Finalization MUST BE LAST
+    - id: step_12
+      name: "Git Finalization"
+      file: "step_12.js"
+      description: "Stage, commit, and push with conventional commit message"
+      phase: 3
+      enabled: true
+      can_parallelize: false
+      dependencies: [step_0f]
+      ai_persona: git_specialist
